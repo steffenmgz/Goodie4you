@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Tassen-Mockup 3D</title>
+<style>html,body{margin:0;background:transparent;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head><body>
+<script src="designs.js"></script>
+<script type="module">
+// mug.html?design=winterwald&name=Lena&year=2026&side=A|B|front|handle|<grad>&w=1600&h=1600&elev=10
+import * as THREE from 'three';
+import { RoomEnvironment } from './vendor/RoomEnvironment.js';
+
+const p = new URLSearchParams(location.search);
+const W = +p.get('w') || 1600, H = +p.get('h') || 1600;
+const design = p.get('design') || 'winterwald', name = p.get('name') || 'Lena', year = p.get('year') || '2026';
+const elev = +(p.get('elev') ?? 10);
+
+// Maße 11-oz-Tasse (mm): Ø 82, Höhe 95, Druckbereich 216 × 88 mm (2700 × 1100 px)
+const R = 41, HGT = 95, CIRC = 2 * Math.PI * R, PXMM = 2700 / 216;
+
+function b64(url) {
+  return new Promise((res, rej) => {
+    const x = new XMLHttpRequest(); x.open('GET', url); x.responseType = 'arraybuffer';
+    x.onload = () => { const u = new Uint8Array(x.response); let s = ''; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); res(btoa(s)); };
+    x.onerror = rej; x.send();
+  });
+}
+async function fontCss() {
+  const f = [['Playfair Display', 'normal', 400, 'playfair-display-latin-400-normal'], ['Playfair Display', 'italic', 400, 'playfair-display-latin-400-italic'],
+    ['DM Sans', 'normal', 500, 'dm-sans-latin-500-normal'], ['DM Sans', 'normal', 700, 'dm-sans-latin-700-normal']];
+  let css = '';
+  for (const [fam, st, wt, file] of f) css += `@font-face{font-family:'${fam}';font-style:${st};font-weight:${wt};src:url(data:font/woff2;base64,${await b64('assets/fonts/' + file + '.woff2')}) format('woff2')}`;
+  return css;
+}
+async function printTexture() {
+  const svg = G4Y_MUG.designSVG(design, { name, year, fontFaceCss: await fontCss() });
+  const img = new Image();
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  await img.decode();
+  await new Promise(r => setTimeout(r, 150));
+  const cw = Math.round(CIRC * PXMM), ch = Math.round(HGT * PXMM);
+  const c = document.createElement('canvas'); c.width = cw; c.height = ch;
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, cw, ch);
+  g.drawImage(img, (cw - 2700) / 2, (ch - 1100) / 2, 2700, 1100);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16;
+  return { t, cw };
+}
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H); renderer.setPixelRatio(1);
+renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.0;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const pm = new THREE.PMREMGenerator(renderer);
+scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.9;
+
+const key = new THREE.DirectionalLight(0xfff6ea, 1.6);
+key.position.set(-120, 260, 160); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 14; key.shadow.blurSamples = 25;
+Object.assign(key.shadow.camera, { left: -150, right: 150, top: 150, bottom: -150, near: 10, far: 700 });
+scene.add(key);
+const rim = new THREE.DirectionalLight(0xffffff, 0.6); rim.position.set(200, 120, -150); scene.add(rim);
+
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(800, 800), new THREE.ShadowMaterial({ opacity: 0.16 }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+
+const glaze = { color: 0xffffff, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.08 };
+const mug = new THREE.Group(); scene.add(mug);
+
+// Korpus (Innenwand, Rand, Boden) als Drehkörper
+const prof = [];
+prof.push(new THREE.Vector2(0.01, 0.6), new THREE.Vector2(R - 3, 0.6), new THREE.Vector2(R - 1.2, 1.6), new THREE.Vector2(R, 4));
+prof.push(new THREE.Vector2(R, HGT - 1.5));
+for (let i = 0; i <= 8; i++) { const a = i / 8 * Math.PI; prof.push(new THREE.Vector2(R - 1.5 + Math.cos(a) * 1.5, HGT - 1.5 + Math.sin(a) * 1.5)); }
+prof.push(new THREE.Vector2(R - 3, 8), new THREE.Vector2(R - 6, 5.5), new THREE.Vector2(0.01, 5.5));
+const body = new THREE.Mesh(new THREE.LatheGeometry(prof, 160), new THREE.MeshPhysicalMaterial({ ...glaze, side: THREE.DoubleSide }));
+body.castShadow = true; mug.add(body);
+
+// Henkel
+const hc = new THREE.CatmullRomCurve3([
+  new THREE.Vector3(0, 80, R - 3), new THREE.Vector3(0, 82, R + 12), new THREE.Vector3(0, 75, R + 25),
+  new THREE.Vector3(0, 56, R + 30), new THREE.Vector3(0, 36, R + 25), new THREE.Vector3(0, 25, R + 11), new THREE.Vector3(0, 22, R - 3)]);
+const handle = new THREE.Mesh(new THREE.TubeGeometry(hc, 160, 4.6, 40, false), new THREE.MeshPhysicalMaterial(glaze));
+handle.scale.set(1.35, 1, 1); handle.castShadow = true; mug.add(handle);
+
+const { t } = await printTexture();
+t.wrapS = THREE.RepeatWrapping;
+const printed = new THREE.Mesh(new THREE.CylinderGeometry(R + 0.05, R + 0.05, HGT - 4, 220, 1, true),
+  new THREE.MeshPhysicalMaterial({ ...glaze, map: t }));
+printed.position.y = 2 + (HGT - 4) / 2; printed.castShadow = true; mug.add(printed);
+// Textur-v über die volle Tassenhöhe: Zylinder ist 4 mm kürzer -> v anpassen
+t.repeat.set(1, (HGT - 4) / HGT); t.offset.set(0, 2 / HGT);
+
+// Seite wählen: Seite A/B = Mitte der linken/rechten Dateihälfte
+const cw = CIRC * PXMM, off = (cw - 2700) / 2;
+const uA = (off + 675) / cw, uB = (off + 2025) / cw;
+const side = p.get('side') || 'A';
+let theta = side === 'A' ? uA * 2 * Math.PI : side === 'B' ? uB * 2 * Math.PI : side === 'front' ? Math.PI : side === 'handle' ? 0 : (+side) * Math.PI / 180;
+theta += (+p.get('turn') || 0) * Math.PI / 180;
+mug.rotation.y = -theta;
+
+const cam = new THREE.PerspectiveCamera(+p.get('fov') || 24, W / H, 10, 2000);
+const dist = +p.get('dist') || 440, er = elev * Math.PI / 180;
+cam.position.set(0, HGT * 0.5 + Math.sin(er) * dist, Math.cos(er) * dist);
+cam.lookAt(0, HGT * 0.47 + (+p.get('ly') || 0), 0);
+
+renderer.render(scene, cam);
+document.body.dataset.ready = 1;
+</script></body></html>

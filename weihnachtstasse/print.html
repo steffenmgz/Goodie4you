@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Druckdatei Weihnachtstasse</title>
+<style>
+@font-face{font-family:"Playfair Display";font-weight:400;src:url(assets/fonts/playfair-display-latin-400-normal.woff2)}
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:400;src:url(assets/fonts/playfair-display-latin-400-italic.woff2)}
+@font-face{font-family:"DM Sans";font-weight:500;src:url(assets/fonts/dm-sans-latin-500-normal.woff2)}
+@font-face{font-family:"DM Sans";font-weight:700;src:url(assets/fonts/dm-sans-latin-700-normal.woff2)}
+html,body{margin:0;background:#fff}#out{width:2700px;height:1100px}
+</style></head><body><div id="out"></div>
+<script src="designs.js"></script>
+<script>
+// print.html?design=winterwald&name=Lena&year=2026[&bg=transparent]
+const p = new URLSearchParams(location.search);
+const bg = p.get('bg') === 'transparent' ? 'none' : '#ffffff';
+document.getElementById('out').innerHTML = G4Y_MUG.designSVG(p.get('design') || 'winterwald', { name: p.get('name') || 'Lena', year: p.get('year') || '2026', bg });
+document.fonts.ready.then(() => document.body.dataset.ready = 1);
+</script></body></html>
