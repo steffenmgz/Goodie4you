@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weihnachtstasse – Bilder</title>
+<meta name="claude:search" content="Bildergalerie für den Etsy-Artikel Personalisierte Weihnachtstasse von goodie4you: acht Listingbilder einer gravierten Steingut-Tasse mit Sprenkelglasur zum Durchblättern, dazu die vier Gravurdateien und Titel und Tags zum Kopieren. Heller Creme-Look mit Serifenschrift, Karussell mit Vorschaubildern.">
+<style>
+/* VOICE: warm, ruhig, wie ein kleiner Produktkatalog von goodie4you
+   IDEA: Etsy-Listing als gedrucktes Musterblatt – großes Bild, Kontaktbogen darunter
+   PICTURE: das aktuelle Listingbild groß im Karussell, Vorschaubilder als Kontaktbogen
+   COLOUR and TYPE: Creme/Tinte wie die Marke, Tannengrün als Akzent; Playfair Display + DM Sans
+   LAYOUT: Bild links groß, Beschriftung rechts; darunter Gravurdateien und Listing-Text */
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:400;src:url(assets/fonts/playfair-display-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:400;src:url(assets/fonts/playfair-display-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:400;src:url(assets/fonts/dm-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:500;src:url(assets/fonts/dm-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:700;src:url(assets/fonts/dm-sans-latin-700-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#F5F1EA,#16140f);--card:light-dark(#fff,#211e18);--ink:light-dark(#0E0E0E,#efe9df);--mute:light-dark(#6b6358,#b3a998);--line:light-dark(#E8DFD2,#3a342b);--acc:light-dark(#1F3B2D,#9cc3a8);--sand:#C9B79C}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px);max-width:1340px;margin:0 auto}
+h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.4vw,52px)}h1 em,h2 em{font-style:italic;color:var(--acc)}
+h2{font-size:clamp(26px,3vw,36px);margin-bottom:8px}
+.lead{color:var(--mute);max-width:62ch;margin:12px 0 0}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start;margin-top:28px}
+.viewer{position:relative;background:var(--card);border-radius:20px;box-shadow:0 20px 60px rgba(40,30,10,.10);overflow:hidden}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:1}
+.slide img{width:100%;height:100%;display:block;object-fit:cover}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#0E0E0E;font-size:22px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.15)}
+.nav:focus-visible,.th:focus-visible,.copy:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.prev{left:14px}.next{right:14px}
+.info{position:sticky;top:24px}
+.num{font-family:"Playfair Display",serif;font-size:clamp(44px,5vw,64px);line-height:1;color:var(--sand)}
+.info h3{font-family:"Playfair Display",serif;font-weight:400;font-size:28px;margin:10px 0 8px;line-height:1.15}
+.info p{margin:0 0 14px;color:var(--mute)}
+.alt{font-size:14px;border-top:1px solid var(--line);padding-top:12px}
+.file{font-size:13px;color:var(--mute);word-break:break-all}
+.thumbs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;margin-top:16px}
+.th{padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;cursor:pointer;background:var(--card);aspect-ratio:1}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th[aria-current=true]{border-color:var(--acc)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:20px}
+.eng{background:var(--card);border-radius:16px;padding:14px;border:1px solid var(--line)}
+.eng .pad{background:#fff;border-radius:10px;aspect-ratio:591/520;display:flex}
+.eng img{width:100%;height:100%;object-fit:contain}
+.eng b{display:block;font-family:"Playfair Display",serif;font-weight:400;font-size:20px;margin-top:10px}
+.eng span{font-size:13px;color:var(--mute)}
+.copyrow{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:16px}
+.copyrow .lab{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700}
+.copyrow p{margin:8px 0 0;overflow-wrap:anywhere}
+.copy{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font:700 14px "DM Sans",sans-serif;cursor:pointer;flex:none}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+@media(max-width:900px){.top{grid-template-columns:1fr}.info{position:static}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.thumbs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.track{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<section class="band">
+  <h1>Weihnachtstasse: <em>alle Bilder</em></h1>
+  <p class="lead">Acht Listingbilder für Etsy in Upload-Reihenfolge (2000 × 2000 px), dazu die vier Gravurdateien für Print-Labs. Bilder speichern: Rechtsklick oder lange drücken.</p>
+  <div class="top">
+    <div>
+      <div class="viewer">
+        <div class="track" id="track" tabindex="0" aria-label="Listingbilder"></div>
+        <button class="nav prev" id="prev" aria-label="Vorheriges Bild">‹</button>
+        <button class="nav next" id="next" aria-label="Nächstes Bild">›</button>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+    <aside class="info" aria-live="polite">
+      <div class="num" id="num">1/8</div>
+      <h3 id="cap"></h3>
+      <p id="desc"></p>
+      <p class="alt"><b>Alt-Text:</b> <span id="alt"></span></p>
+      <p class="file" id="file"></p>
+    </aside>
+  </div>
+</section>
+
+<section class="band">
+  <h2>Gravur<em>dateien</em></h2>
+  <p class="lead">591 × 520 px, 300 DPI, PNG mit transparentem Hintergrund. Schwarz wird graviert. Beispiele mit „Lena“ bzw. „Dein Wunschtext“.</p>
+  <div class="grid4" id="eng"></div>
+</section>
+
+<section class="band">
+  <h2>Titel &amp; <em>Tags</em></h2>
+  <div class="copyrow"><div class="lab">Titel (137 Zeichen) <button class="copy" data-k="title">Kopieren</button></div><p id="t-title"></p></div>
+  <div class="copyrow"><div class="lab">13 Tags <button class="copy" data-k="tags">Kopieren</button></div><p id="t-tags"></p></div>
+  <p class="note">Mockups sind 3D-Renderings der Print-Labs „Steingut Mug White“, keine Fotos. Beschreibung und alle weiteren Felder stehen in LISTING.md im Repo.</p>
+</section>
+
+<script>
+{
+const IMGS = [
+  ['Startbild: Dein Wunschtext', 'Wunschtext-Tasse mit Herz, frontal. Kurz-Infos: Lasergravur · 360 ml · Spülmaschinengeeignet.', 'Weiße Steingut-Tasse mit Sprenkeln und Tonfuß, graviert mit „Dein Wunschtext“ und Herz'],
+  ['4 Designs zur Wahl', 'Wunschtext, Winterwald, Plätzchenzeit und Rentier nebeneinander.', 'Vier gravierte Tassen: Wunschtext, Winterwald, Plätzchenzeit und Rentier'],
+  ['Dauerhaft graviert', 'Nahaufnahme der Lasergravur am Design Winterwald.', 'Nahaufnahme der Lasergravur „Frohe Weihnachten Lena 2026“'],
+  ['Design Plätzchenzeit', 'Lebkuchenstern, „Plätzchen-Profi“ und Name, mit Detailausschnitt.', 'Weihnachtstasse Plätzchenzeit mit Lebkuchenstern und Namen'],
+  ['Design Rentier', 'Rentier in Line-Art mit Sternen, mit Detailausschnitt.', 'Weihnachtstasse mit Rentier in Line-Art und Namen'],
+  ['So einfach geht’s', 'Design wählen, Text eintragen, wir gravieren und versenden.', 'Anleitung: Design wählen, Text eintragen, Tasse erhalten'],
+  ['Details', '360 ml, Steingut mit Sprenkelglasur und Tonfuß, Lasergravur ca. 5 × 4,4 cm, spülmaschinengeeignet, 326 g.', 'Technische Details der Steingut-Tasse, 360 ml'],
+  ['Für die ganze Familie', 'Vier Tassen mit Mama, Papa, Lena und Paul als Geschenkidee.', 'Vier Weihnachtstassen mit den Namen Mama, Papa, Lena und Paul'],
+];
+const ENG = [['Wunschtext', 'BEISPIEL_wunschtext_Dein-Wunschtext.png', 'Freier Text bis 3 Zeilen + Herz'],
+  ['Winterwald', 'BEISPIEL_winterwald_Lena_2026.png', 'Frohe Weihnachten · Name · Jahr'],
+  ['Plätzchenzeit', 'BEISPIEL_plaetzchen_Lena_2026.png', 'Lebkuchenstern · Plätzchen-Profi'],
+  ['Rentier', 'BEISPIEL_rentier_Lena_2026.png', 'Rentier · Name · Frohe Weihnachten']];
+const TXT = {
+  title: 'Weihnachtstasse mit Wunschtext graviert | Personalisierte Keramiktasse mit Namen 360 ml spülmaschinenfest | Geschenk Weihnachten Wichteln',
+  tags: 'weihnachtstasse, tasse mit namen, tasse graviert, tasse personalisiert, weihnachtsgeschenk, wichtelgeschenk, tasse weihnachten, geschenk mit namen, keramiktasse, spülmaschinenfest, tasse wunschtext, namenstasse, familiengeschenk'
+};
+const src = i => 'export/weihnachtstasse-' + String(i + 1).padStart(2, '0') + '.jpg';
+const $ = id => document.getElementById(id);
+const track = $('track'), thumbs = $('thumbs');
+track.innerHTML = IMGS.map((m, i) => `<div class="slide"><img src="${src(i)}" alt="${m[2]}" loading="${i ? 'lazy' : 'eager'}"></div>`).join('');
+thumbs.innerHTML = IMGS.map((m, i) => `<button class="th" data-i="${i}" aria-label="Bild ${i + 1}: ${m[0]}"><img src="${src(i)}" alt=""></button>`).join('');
+$('eng').innerHTML = ENG.map(e => `<div class="eng"><div class="pad"><img src="druckdateien/${e[1]}" alt="Gravurdatei ${e[0]}"></div><b>${e[0]}</b><span>${e[2]}</span></div>`).join('');
+$('t-title').textContent = TXT.title; $('t-tags').textContent = TXT.tags;
+let cur = 0;
+function show(i) {
+  cur = i; const m = IMGS[i];
+  $('num').textContent = (i + 1) + '/' + IMGS.length; $('cap').textContent = m[0]; $('desc').textContent = m[1];
+  $('alt').textContent = m[2]; $('file').textContent = src(i).split('/')[1];
+  thumbs.querySelectorAll('.th').forEach((b, k) => b.setAttribute('aria-current', k === i));
+}
+let lock=0; function go(i) { i = (i + IMGS.length) % IMGS.length; lock = Date.now(); track.scrollTo({ left: i * track.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); show(i); }
+$('prev').onclick = () => go(cur - 1); $('next').onclick = () => go(cur + 1);
+thumbs.onclick = e => { const b = e.target.closest('.th'); if (b) go(+b.dataset.i); };
+document.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(cur - 1); if (e.key === 'ArrowRight') go(cur + 1); });
+let t; track.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => { if (Date.now() - lock < 700) return; const i = Math.round(track.scrollLeft / track.clientWidth); if (i !== cur) show(i); }, 80); });
+document.querySelectorAll('.copy').forEach(b => b.onclick = async () => {
+  try { await navigator.clipboard.writeText(TXT[b.dataset.k]); b.textContent = 'Kopiert ✓'; }
+  catch { b.textContent = 'Bitte markieren'; }
+  setTimeout(() => b.textContent = 'Kopieren', 1800);
+});
+show(0);
+}
+</script>
+</body>
+</html>
