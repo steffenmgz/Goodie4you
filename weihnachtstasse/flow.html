@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weihnachtstasse – Flow-Prompts</title>
+<meta name="claude:search" content="Anleitung für echte Produktfotos der goodie4you Weihnachtstasse mit Google Flow: sechs fertige Prompts zum Kopieren mit den passenden Referenzbildern (3D-Tasse, Form, Gravurmotiv) und einer Prüfliste. Creme-Look, eine Karte je Szene.">
+<style>
+/* VOICE: praktische Arbeitsanleitung, ruhig, goodie4you-Creme
+   IDEA: je Szene eine Karte = was hochladen + was einfügen
+   PICTURE: Referenzbilder als Kontaktstreifen über dem Prompt
+   COLOUR and TYPE: Creme/Tinte, Tannengrün; Playfair Display + DM Sans
+   LAYOUT: Schritte oben, darunter Szenenkarten, Prüfliste am Ende */
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:400;src:url(assets/fonts/playfair-display-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:400;src:url(assets/fonts/playfair-display-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:400;src:url(assets/fonts/dm-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:500;src:url(assets/fonts/dm-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:700;src:url(assets/fonts/dm-sans-latin-700-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#F5F1EA,#16140f);--card:light-dark(#fff,#211e18);--ink:light-dark(#0E0E0E,#efe9df);--mute:light-dark(#6b6358,#b3a998);--line:light-dark(#E8DFD2,#3a342b);--acc:light-dark(#1F3B2D,#9cc3a8);--sand:#C9B79C}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1180px;margin:0 auto;padding:clamp(28px,4vw,64px) max(5vw,16px)}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,52px)} h1 em,h2 em{font-style:italic;color:var(--acc)}
+h2{font-size:clamp(26px,3vw,34px);margin:48px 0 14px}
+.lead{color:var(--mute);max-width:66ch;margin:12px 0 0}
+ol.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:0;margin:28px 0 0;list-style:none;counter-reset:s}
+ol.steps li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;counter-increment:s;font-size:15px}
+ol.steps li::before{content:counter(s);display:block;font-family:"Playfair Display",serif;font-size:34px;color:var(--sand);line-height:1;margin-bottom:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2.4vw,28px);margin-top:18px}
+.head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.head h3{font-size:26px} .tag{font-size:13px;color:var(--mute)}
+.refs{display:flex;gap:10px;margin:14px 0;overflow-x:auto}
+.refs figure{margin:0;flex:0 0 132px}
+.refs img{width:132px;height:132px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px;display:block}
+.refs figcaption{font-size:11px;color:var(--mute);word-break:break-all;margin-top:4px}
+pre{white-space:pre-wrap;font:14px/1.5 ui-monospace,Menlo,monospace;background:light-dark(#F5F1EA,#16140f);border-radius:12px;padding:14px;margin:0;max-height:220px;overflow:auto}
+.copy{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font:700 14px "DM Sans",sans-serif;cursor:pointer;margin-top:12px}
+.copy:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.check li{margin:6px 0} .warn{border-left:4px solid var(--sand);padding:10px 14px;background:light-dark(#F5F1EA,#16140f);border-radius:0 12px 12px 0;margin-top:14px;font-size:15px}
+@media(max-width:820px){ol.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body><main>
+<h1>Echte Produktbilder <em>mit Google Flow</em></h1>
+<p class="lead">Sechs Szenen für die Weihnachtstasse. Zu jeder Szene gehören die Referenzbilder zum Hochladen und ein fertiger Prompt. Alle Referenzbilder liegen zusätzlich als ZIP im Chat.</p>
+<ol class="steps">
+<li>In Flow ein neues Projekt anlegen, <b>Bild</b> wählen, Format <b>1:1</b>.</li>
+<li>Die Referenzbilder der Szene als <b>Zutaten</b> hochladen. Die Tasse zuerst, dann die Gravur.</li>
+<li>Den Prompt mit „Kopieren“ übernehmen, einfügen und 4 Varianten erzeugen.</li>
+<li>Jedes Bild mit der Prüfliste unten kontrollieren. Nur fehlerfreie Bilder behalten.</li>
+</ol>
+<h2>Die <em>Szenen</em></h2>
+<div id="scenes"></div>
+<h2>Prüf<em>liste</em></h2>
+<div class="card"><ul class="check">
+<li>Gravurtext <b>buchstabengenau</b> wie in der Referenz, auch Umlaute (Plätzchen) und die Jahreszahl 2026</li>
+<li>Gravur <b>mittig vorne</b>, grau-taupe, nicht schwarz oder braun</li>
+<li>Henkel <b>rechts</b>, abgerundet eckig, nur ein Henkel</li>
+<li>Weiße Glasur mit feinen Sprenkeln, welliger Glasurrand, <b>matter beiger Tonfuß</b></li>
+<li>Gerade, zylindrische Form, nicht konisch oder zu hoch</li>
+</ul>
+<p class="warn">Falsche Buchstaben sind bei KI-Bildern der häufigste Fehler. Wenn der Text nicht stimmt, die Variante verwerfen oder in Flow nur die Gravurfläche neu erzeugen lassen. Etsy verlangt, dass Fotos den Artikel korrekt zeigen. Am besten einmal mit der echten Mustertasse vergleichen.</p></div>
+</main>
+<script>
+{
+const D = {"base": "Photorealistic product photo of exactly the mug shown in the reference images: a white stoneware mug with fine dark speckles, a glossy glaze that ends in a slightly wavy line above an unglazed matte natural beige clay base, straight cylindrical body, rounded square handle on the right, 360 ml. A laser engraving is centered on the front of the mug in a soft muted grey-taupe tone, slightly matte, sitting flat in the glaze. The engraving must copy the engraving reference exactly: same words, same letters, same font, same layout, same icons, nothing added or removed. Natural soft daylight from the left, realistic soft shadow, shallow depth of field with the engraving in sharp focus, high-end Etsy product photography, square 1:1.", "neg": "Avoid: colored print, black or dark brown engraving, extra or changed text, misspelled or distorted letters, logos, a second handle, handle on the left, a tall or tapered mug, a fully glazed bottom, a glossy base, plastic look, cartoon style, steam forming letters.", "scenes": [{"id": "A", "title": "Startbild – Wunschtext mit Herz", "for": "Listingbild 1", "refs": ["REF_tasse_A_wunschtext.jpg", "REF_gravur_A_wunschtext.png", "REF_form_seite.jpg"], "scene": "The mug stands on a light natural linen tablecloth, filled with hot cocoa with a little foam, next to a lit white candle, a small fir branch and a few dried white flowers. Cream, white and beige tones, calm and cozy Christmas morning, the mug fills about 60 percent of the frame, front view at eye level."}, {"id": "B", "title": "Geschenkidee – Lieblingsmensch", "for": "Zusatzbild Wunschtext", "refs": ["REF_tasse_B_lieblingsmensch.jpg", "REF_gravur_B_lieblingsmensch.png", "REF_form_seite.jpg"], "scene": "The mug stands next to an open gift box made of natural kraft paper with cream tissue paper and a beige satin ribbon, a small blank gift tag, a few fir sprigs, on a light oak table. Scandinavian Christmas styling, soft warm light, front view, slightly from above."}, {"id": "C", "title": "Design Winterwald", "for": "Listingbild 3", "refs": ["REF_tasse_C_winterwald.jpg", "REF_gravur_C_winterwald.png", "REF_form_seite.jpg"], "scene": "The mug stands on a white windowsill on a folded cream knitted blanket, soft snowy daylight from the window, warm fairy lights out of focus in the background, a small pine cone beside it. Front view at eye level, peaceful winter mood."}, {"id": "D", "title": "Design Plätzchenzeit", "for": "Listingbild 4", "refs": ["REF_tasse_D_plaetzchen.jpg", "REF_gravur_D_plaetzchen.png", "REF_form_seite.jpg"], "scene": "The mug stands on a light wooden kitchen table next to a plate of gingerbread star cookies with white icing, a star-shaped cookie cutter and a light dusting of flour, warm morning light, a rolling pin softly out of focus. Front view, slightly from above."}, {"id": "E", "title": "Design Rentier", "for": "Listingbild 5", "refs": ["REF_tasse_E_rentier.jpg", "REF_gravur_E_rentier.png", "REF_form_seite.jpg"], "scene": "Two hands in a cream cable-knit sweater hold the mug from the sides without covering the engraving, close-up, the engraving faces the camera, a decorated Christmas tree with warm lights as soft bokeh in the background."}, {"id": "F", "title": "Alle 4 Designs", "for": "Listingbild 2", "refs": ["REF_tasse_A_wunschtext.jpg", "REF_tasse_C_winterwald.jpg", "REF_tasse_D_plaetzchen.jpg", "REF_tasse_E_rentier.jpg"], "scene": "Four identical mugs in a straight row on a light oak table, all handles on the right, each mug shows a different engraving exactly as in the four mug references, in this order from left to right: Dein Wunschtext with heart, Winterwald Lena, Plätzchen-Profi Paul, reindeer Mia. Cream background, minimal fir decoration, front view at eye level, all four engravings sharp."}]};
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+document.getElementById('scenes').innerHTML = D.scenes.map((s,i) => {
+  const p = D.base + '\n\n' + s.scene + '\n\n' + D.neg;
+  return `<section class="card"><div class="head"><h3>${s.id} · ${esc(s.title)}</h3><span class="tag">${esc(s.for)}</span></div>
+  <div class="refs">${s.refs.map(r => `<figure><img src="flow/${r}" alt="Referenz ${r}" loading="lazy"><figcaption>${r}</figcaption></figure>`).join('')}</div>
+  <pre id="p${i}">${esc(p)}</pre><button class="copy" data-i="${i}">Prompt kopieren</button></section>`;
+}).join('');
+document.querySelectorAll('.copy').forEach(b => b.onclick = async () => {
+  try { await navigator.clipboard.writeText(document.getElementById('p'+b.dataset.i).textContent); b.textContent='Kopiert ✓'; }
+  catch { b.textContent='Bitte markieren'; }
+  setTimeout(() => b.textContent='Prompt kopieren', 1800);
+});
+}
+</script></body></html>

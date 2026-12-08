@@ -4,6 +4,15 @@ Vorbereitet für die Zeit nach der Freigabe. Ich (Claude) habe in dieser Sitzung
 Die Prompts unten können direkt in Flow (labs.google/flow) eingefügt werden. Sobald Flow mir verbunden ist,
 erzeuge ich die Bilder selbst.
 
+## Fertige Referenzbilder und Prompts
+
+- `flow/`: Referenzbilder. Erzeugt mit `node flowrefs.js`.
+  - `REF_tasse_*`: 3D-Tasse frontal auf Weiß
+  - `REF_form_*`: Seitenansicht und Aufsicht
+  - `REF_gravur_*`: Gravurmotiv schwarz auf Weiß, 1773 × 1560 px
+- `flow/prompts.json`: der Grund-Prompt, die 6 Szenen A–F mit den passenden Referenzen und die Negativ-Liste.
+- `flow.html`: alle Szenen als Karten mit Referenzbildern und einem Knopf zum Kopieren des Prompts.
+
 ## Vorgehen in Flow
 
 1. Neues Projekt → **Bild erstellen**, Seitenverhältnis **Quadrat (1:1)**.
