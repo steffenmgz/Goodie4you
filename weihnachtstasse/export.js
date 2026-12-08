@@ -11,7 +11,7 @@ const dir = __dirname, url = f => 'file://' + path.join(dir, f);
 const ctx = {}; new Function('window', fs.readFileSync(path.join(dir, 'listing.js'), 'utf8'))(ctx);
 const LISTING = ctx.LISTING;
 const args = process.argv.slice(2);
-const mugFile = spec => spec.replace(/[|]/g, '_').replace(/ /g, '-') + '.png';
+const mugFile = spec => spec.replace(/[|]/g, '_').replace(/[ /]/g, '-') + '.png';
 const ARGS = ['--allow-file-access-from-files', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
 
 // PNG mit 300 DPI kennzeichnen (pHYs-Chunk), wie von Print-Labs gefordert
@@ -40,7 +40,7 @@ async function druck(b, design, name, year, file) {
   if (args[0] === 'druck') {
     const [, design, name, year = '2026'] = args;
     fs.mkdirSync(path.join(dir, 'druckdateien'), { recursive: true });
-    await druck(b, design, name, year, path.join(dir, 'druckdateien', `${design}_${name.replace(/[^\wäöüÄÖÜß-]+/g, '-')}_${year}.png`));
+    await druck(b, design, name, year, path.join(dir, 'druckdateien', `${design}_${name.replace(/[^\wäöüÄÖÜß-]+/g, '-')}${design === 'wunschtext' ? '' : '_' + year}.png`));
     return b.close();
   }
   const only = args.map(Number).filter(Boolean);
@@ -68,6 +68,7 @@ async function druck(b, design, name, year, file) {
     fs.mkdirSync(path.join(dir, 'druckdateien'), { recursive: true });
     for (const d of ['winterwald', 'plaetzchen', 'rentier'])
       await druck(b, d, 'Lena', '2026', path.join(dir, 'druckdateien', `BEISPIEL_${d}_Lena_2026.png`));
+    await druck(b, 'wunschtext', 'Dein/Wunschtext', '2026', path.join(dir, 'druckdateien', 'BEISPIEL_wunschtext_Dein-Wunschtext.png'));
   }
   await b.close();
 })();

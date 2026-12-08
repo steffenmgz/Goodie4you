@@ -2,14 +2,14 @@
 
 Alles für den neuen Artikel **Personalisierte Weihnachtstasse** auf Basis der Print-Labs **„Steingut Mug White“**
 (Steingut, weiße Sprenkelglasur, Tonfuß, 360 ml, Faserlaser-Gravur vorne): Listing-Text, 8 Listingbilder,
-3 Gravur-Designs und Gravurdateien. Look wie die Social-Ads (Playfair Display + DM Sans, Creme/Schwarz).
+4 Gravur-Designs und Gravurdateien. Look wie die Social-Ads (Playfair Display + DM Sans, Creme/Schwarz).
 
 | Datei / Ordner | Inhalt |
 |---|---|
 | `LISTING.md` | Titel, 13 Tags, Beschreibung, Personalisierungs-Hinweis, Varianten, Alt-Texte |
 | `export/` | 8 Listingbilder, 2000 × 2000 px JPG, in Upload-Reihenfolge |
 | `druckdateien/` | Beispiel-Gravurdateien je Design (591 × 520 px, 300 DPI, PNG transparent, Name „Lena“) |
-| `designs.js` | Die 3 Gravur-Designs als SVG (Winterwald, Plätzchenzeit, Rentier) |
+| `designs.js` | Die 4 Gravur-Designs als SVG (Wunschtext mit Herz, Winterwald, Plätzchenzeit, Rentier) |
 | `mug.html` | 3D-Mockup der Steingut-Tasse (three.js), z. B. `mug.html?design=rentier&name=Mia&zoom=2` |
 | `listing.html`, `listing.js` | Layout und Texte der Listingbilder |
 | `print.html` | Vorschau Gravurdatei, z. B. `print.html?design=plaetzchen&name=Paul&year=2026` |
@@ -24,6 +24,7 @@ Alles für den neuen Artikel **Personalisierte Weihnachtstasse** auf Basis der P
 
 | Design | Inhalt |
 |---|---|
+| Wunschtext | Freier Text (bis 3 Zeilen, Umbruch mit „/“) · Herz · Sterne |
 | Winterwald | „Frohe Weihnachten“ · Name · Jahr · Tannenwald |
 | Plätzchenzeit | Lebkuchenstern mit Zuckerguss · „Plätzchen-Profi“ · Name · „Weihnachten 2026“ |
 | Rentier | Rentier (Line-Art) · Name · „Frohe Weihnachten 2026“ |
@@ -37,6 +38,7 @@ cd weihnachtstasse
 node export.js                                   # alle Bilder + Beispiel-Druckdateien
 node export.js 1 4                               # nur Listingbild 1 und 4
 node export.js druck winterwald "Familie Weber" 2026   # Gravurdatei für eine Bestellung
+node export.js druck wunschtext "Beste Mama/der Welt"   # Wunschtext, „/“ = Zeilenumbruch
 ```
 
 Benötigt Node und Playwright mit Chromium. three.js liegt unter `vendor/` (MIT-Lizenz).

@@ -18,7 +18,7 @@ h1{font-family:var(--serif);font-weight:400;line-height:1.05;letter-spacing:-.01
 h1 em{font-style:italic;color:var(--green)}
 .sub{font-size:46px;line-height:1.4;color:#3d3d3d}
 .logo{height:70px;position:absolute;bottom:80px;left:50%;transform:translateX(-50%)}
-.mug{position:absolute;display:block}
+.mug{position:absolute;display:block;-webkit-mask-image:linear-gradient(to right,#000 82%,transparent 99%);mask-image:linear-gradient(to right,#000 82%,transparent 99%)}
 .label{position:absolute;text-align:center;font-family:var(--serif);font-style:italic;font-size:64px}
 .label small{display:block;font-family:var(--sans);font-style:normal;font-size:30px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-dark);margin-top:10px}
 .head{position:absolute;left:120px;right:120px;top:120px;text-align:center}
@@ -52,7 +52,7 @@ const id = +new URLSearchParams(location.search).get('id') || 1;
 const L = LISTING.find(x => x.id === id);
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const head = s => esc(s).split('|').map(l => l.replace(/_([^_]+)_/g,'<em>$1</em>')).join('<br>');
-const src = spec => 'out/mugs/' + spec.replace(/[|]/g,'_').replace(/ /g,'-') + '.png';
+const src = spec => 'out/mugs/' + spec.replace(/[|]/g,'_').replace(/[ /]/g,'-') + '.png';
 const mug = (spec, x, y, size) => `<img class="mug" src="${src(spec)}" style="left:${x}px;top:${y}px;width:${size}px;height:${size}px">`;
 const logo = '<img class="logo" src="assets/logo-black.webp">';
 // dezente Sterne als Deko
@@ -64,12 +64,13 @@ let h = deco(id*977+13);
 switch (L.layout) {
   case 'hero':
     h += `<div class="head"><div class="kicker">${esc(L.kicker)}</div><h1>${head(L.headline)}</h1></div>`
-      + mug(L.mug, 380, 400, 1480)
+      + mug(L.mug, 300, 330, 1500)
       + `<div class="chips">${L.chips.map(c=>`<span class="chip">${esc(c)}</span>`).join('')}</div>` + logo;
     break;
   case 'trio':
     h += `<div class="head"><div class="kicker">${esc(L.kicker)}</div><h1>${head(L.headline)}</h1></div>`;
-    L.mugs.forEach((m,i)=>{ h += mug(m, -150 + i*640, 520, 1080) + `<div class="label" style="left:${30+i*640}px;width:660px;top:1440px">${esc(L.labels[i])}<small>Design ${i+1}</small></div>`; });
+    { const n = L.mugs.length, step = n === 4 ? 480 : 640, size = n === 4 ? 840 : 1080, x0 = n === 4 ? -120 : -150, lw = n === 4 ? 500 : 660, lx0 = n === 4 ? 0 : 30;
+      L.mugs.forEach((m,i)=>{ h += mug(m, x0 + i*step, n === 4 ? 620 : 520, size) + `<div class="label" style="left:${lx0+i*step+(n===4?10:0)}px;width:${lw}px;top:${n===4?1410:1440}px;font-size:${n===4?56:64}px">${esc(L.labels[i])}<small>Design ${i+1}</small></div>`; }); }
     h += logo; break;
   case 'detail':
     h += `<div class="zoom">${'<img src="'+src(L.mug)+'">'}</div>`

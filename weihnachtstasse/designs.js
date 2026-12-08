@@ -92,7 +92,27 @@
     return s;
   }
 
+  // ── Design 4: Wunschtext mit Herz ──────────────────────────────────────
+  // Text frei, Zeilenumbruch mit „/“ (max. 3 Zeilen). Jahr wird hier nicht verwendet.
+  function heart(x, y, w) {
+    const k = w / 24;
+    return `<path transform="translate(${x} ${y}) scale(${k})" d="M0 6 C-3 -1 -12 -2 -12 6 C-12 12 -5 16 0 21 C5 16 12 12 12 6 C12 -2 3 -1 0 6Z"/>`;
+  }
+  function wunschtext(txt) {
+    const lines = String(txt).split('/').map(l => l.trim()).filter(Boolean).slice(0, 3);
+    const longest = Math.max(...lines.map(l => [...l].length));
+    let fs = Math.min(lines.length === 1 ? 116 : lines.length === 2 ? 92 : 72, nameSize('x'.repeat(longest), 470, 116));
+    const lh = fs * 1.08, block = lh * lines.length + 26 + 62, top = Math.max((H - block) / 2 + 20, 70) + fs * 0.78;
+    let s = '';
+    lines.forEach((l, i) => { s += text(CX, top + i * lh, l, fs, { italic: true }); });
+    s += heart(CX, top + (lines.length - 1) * lh + 40, 62);
+    s += `<path d="${starPath(40, 40, 14, -90, 0.45)}"/><path d="${starPath(551, 40, 14, -90, 0.45)}"/>`;
+    s += `<path d="${starPath(72, 74, 8, -90, 0.45)}"/><path d="${starPath(519, 74, 8, -90, 0.45)}"/>`;
+    return s;
+  }
+
   const DESIGNS = {
+    wunschtext: { label: 'Wunschtext', fn: wunschtext },
     winterwald: { label: 'Winterwald', fn: winterwald },
     plaetzchen: { label: 'Plätzchenzeit', fn: plaetzchen },
     rentier: { label: 'Rentier', fn: rentier },

@@ -9,16 +9,16 @@ Einkauf laut Print-Labs: 6,77 € (Stand 08.12.2026, ohne Versand). Stellen mit 
 ## Titel (Etsy, max. 140 Zeichen)
 
 ```
-Weihnachtstasse mit Namen graviert | Personalisierte Keramiktasse 360 ml spülmaschinenfest | Geschenk Weihnachten Wichteln Familie
+Weihnachtstasse mit Wunschtext graviert | Personalisierte Keramiktasse mit Namen 360 ml spülmaschinenfest | Geschenk Weihnachten Wichteln
 ```
-(130 Zeichen)
+(137 Zeichen)
 
 **Kurzer Titel (Website/Shop):** Personalisierte Weihnachtstasse mit Namen
 
 ## Tags (13 Stück, je max. 20 Zeichen)
 
 ```
-weihnachtstasse, tasse mit namen, tasse graviert, tasse personalisiert, weihnachtsgeschenk, wichtelgeschenk, tasse weihnachten, geschenk mit namen, keramiktasse, spülmaschinenfest, rentier tasse, namenstasse, familiengeschenk
+weihnachtstasse, tasse mit namen, tasse graviert, tasse personalisiert, weihnachtsgeschenk, wichtelgeschenk, tasse weihnachten, geschenk mit namen, keramiktasse, spülmaschinenfest, tasse wunschtext, namenstasse, familiengeschenk
 ```
 
 ## Kategorie & Attribute (Etsy)
@@ -37,41 +37,42 @@ weihnachtstasse, tasse mit namen, tasse graviert, tasse personalisiert, weihnach
 
 | Variante | Optionen |
 |---|---|
-| Design | Winterwald · Plätzchenzeit · Rentier |
+| Design | Wunschtext mit Herz · Winterwald · Plätzchenzeit · Rentier |
 
 Preis: ⚠ festlegen (gleich für alle Designs) – Kalkulation siehe `KONKURRENZ.md`. Mengenrabatt bei Bedarf über Etsy-Aktion, nicht im Text versprechen.
 
 ## Personalisierung: Hinweis für Käufer (max. 256 Zeichen)
 
 ```
-Bitte gib den Namen und das Jahr an, z. B. „Lena, 2026“. Auch „Familie Weber“ oder „Oma Hilde“ sind möglich (max. 16 Zeichen). Wir gravieren genau so, wie du es schreibst – bitte Schreibweise prüfen.
+Wunschtext: bis zu 3 Zeilen, Zeilenumbruch mit „/“, z. B. „Beste Mama/der Welt“. Designs Winterwald, Plätzchenzeit, Rentier: Name und Jahr, z. B. „Lena, 2026“. Wir gravieren genau so, wie du es schreibst.
 ```
 
-Personalisierung: Pflichtfeld, max. 30 Zeichen.
+Personalisierung: Pflichtfeld, max. 60 Zeichen.
 
 ---
 
 ## Beschreibung
 
 ```
-☕ PERSONALISIERTE WEIHNACHTSTASSE MIT NAMEN – GRAVIERT
+☕ PERSONALISIERTE WEIHNACHTSTASSE – DEIN WUNSCHTEXT, GRAVIERT
 
-Kakao, Glühwein oder der erste Kaffee am Weihnachtsmorgen – in deiner eigenen Tasse schmeckt alles ein bisschen festlicher. Unsere Steingut-Tasse mit Sprenkelglasur und naturbelassenem Tonfuß wird mit deinem Wunschnamen und dem Jahr graviert. Ein persönliches Geschenk, das jedes Jahr wieder aus dem Schrank geholt wird.
+Kakao, Glühwein oder der erste Kaffee am Weihnachtsmorgen – in deiner eigenen Tasse schmeckt alles ein bisschen festlicher. Unsere Steingut-Tasse mit Sprenkelglasur und naturbelassenem Tonfuß wird mit deinem Wunschtext oder deinem Namen graviert. Ein persönliches Geschenk, das jedes Jahr wieder aus dem Schrank geholt wird.
 
-🎄 3 DESIGNS ZUR WAHL
+🎄 4 DESIGNS ZUR WAHL
 
+• Wunschtext mit Herz – dein eigener Text (bis zu 3 Zeilen), darunter ein Herz und kleine Sterne. Z. B. „Beste Mama der Welt“, „Lieblingsmensch“ oder „Frohe Weihnachten Oma & Opa“
 • Winterwald – „Frohe Weihnachten“, dein Name, das Jahr und ein kleiner Tannenwald
 • Plätzchenzeit – Lebkuchenstern mit Zuckerguss, „Plätzchen-Profi“ und dein Name
 • Rentier – schlichtes Rentier in Line-Art mit Sternen, dein Name und „Frohe Weihnachten“
 
 ✨ DAUERHAFT GRAVIERT
 
-Der Name wird nicht aufgedruckt, sondern mit dem Laser direkt in die Glasur graviert. Nichts blättert ab, nichts reibt sich ab – auch nicht in der Spülmaschine. Die Gravur sitzt vorne auf der Tasse (ca. 5 × 4,4 cm).
+Dein Text wird nicht aufgedruckt, sondern mit dem Laser direkt in die Glasur graviert. Nichts blättert ab, nichts reibt sich ab – auch nicht in der Spülmaschine. Die Gravur sitzt vorne auf der Tasse (ca. 5 × 4,4 cm).
 
 ✍️ SO BESTELLST DU
 
 1. Design auswählen
-2. Name und Jahr ins Personalisierungsfeld schreiben, z. B. „Lena, 2026“
+2. Text ins Personalisierungsfeld schreiben: deinen Wunschtext (Zeilenumbruch mit „/“) oder Name und Jahr, z. B. „Lena, 2026“
 3. In den Warenkorb – wir gravieren und versenden deine Tasse
 
 Wir gravieren genau so, wie du es schreibst. Bitte prüfe Schreibweise, Groß-/Kleinschreibung und Sonderzeichen.
@@ -118,8 +119,8 @@ Germany
 
 | Nr. | Datei | Inhalt |
 |---|---|---|
-| 1 | `export/weihnachtstasse-01.jpg` | Titelbild: Winterwald „Lena“ mit „Deine Tasse. Mit deinem Namen.“ |
-| 2 | `export/weihnachtstasse-02.jpg` | Alle 3 Designs nebeneinander |
+| 1 | `export/weihnachtstasse-01.jpg` | Titelbild: „Dein Wunschtext“ mit Herz – „Dein Wunschtext. Mit Herz graviert.“ |
+| 2 | `export/weihnachtstasse-02.jpg` | Alle 4 Designs nebeneinander |
 | 3 | `export/weihnachtstasse-03.jpg` | Nahaufnahme Lasergravur (Winterwald) |
 | 4 | `export/weihnachtstasse-04.jpg` | Design Plätzchenzeit + Gravur im Detail |
 | 5 | `export/weihnachtstasse-05.jpg` | Design Rentier + Gravur im Detail |
@@ -128,11 +129,11 @@ Germany
 | 8 | `export/weihnachtstasse-08.jpg` | Geschenkidee: ganze Familie |
 
 **Alt-Texte (Etsy):**
-1. Weiße Steingut-Tasse mit Sprenkeln und Tonfuß, graviert mit Tannenwald und dem Namen Lena
-2. Drei personalisierte Weihnachtstassen: Winterwald, Plätzchenzeit und Rentier
+1. Weiße Steingut-Tasse mit Sprenkeln und Tonfuß, graviert mit „Dein Wunschtext“ und Herz
+2. Vier gravierte Tassen: Wunschtext, Winterwald, Plätzchenzeit und Rentier
 3. Nahaufnahme der Lasergravur „Frohe Weihnachten Lena 2026“
 4. Weihnachtstasse Plätzchenzeit mit Lebkuchensternen und Namen
 5. Weihnachtstasse mit Rentier in Line-Art und Namen
-6. Anleitung: Design wählen, Namen eintragen, Tasse erhalten
+6. Anleitung: Design wählen, Text eintragen, Tasse erhalten
 7. Technische Details der Steingut-Tasse, 360 ml
 8. Vier Weihnachtstassen mit den Namen Mama, Papa, Lena und Paul

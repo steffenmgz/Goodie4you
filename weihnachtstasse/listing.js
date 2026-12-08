@@ -4,13 +4,13 @@
 // headline: _Text_ = kursiv, | = Zeilenumbruch
 
 window.LISTING = [
-  { id: 1, layout: 'hero', mug: 'winterwald|Lena|-12',
-    kicker: 'Personalisierte Weihnachtstasse', headline: 'Deine Tasse.|_Mit deinem Namen._',
+  { id: 1, layout: 'hero', mug: 'wunschtext|Dein/Wunschtext|-8|1.18',
+    kicker: 'Personalisierte Weihnachtstasse', headline: 'Dein Wunschtext.|_Mit Herz graviert._',
     chips: ['Lasergravur', '360 ml', 'Spülmaschinengeeignet'] },
 
-  { id: 2, layout: 'trio', mugs: ['winterwald|Lena|0', 'plaetzchen|Paul|0', 'rentier|Mia|0'],
-    labels: ['Winterwald', 'Plätzchenzeit', 'Rentier'],
-    kicker: '3 Designs zur Wahl', headline: 'Welche wird _deine_ Lieblingstasse?' },
+  { id: 2, layout: 'trio', mugs: ['wunschtext|Lieblingsmensch|0', 'winterwald|Lena|0', 'plaetzchen|Paul|0', 'rentier|Mia|0'],
+    labels: ['Wunschtext', 'Winterwald', 'Plätzchenzeit', 'Rentier'],
+    kicker: '4 Designs zur Wahl', headline: 'Welche wird _deine_ Lieblingstasse?' },
 
   { id: 3, layout: 'detail', mug: 'winterwald|Lena|0|2',
     kicker: 'Lasergravur', headline: 'Dauerhaft|_graviert._',
@@ -26,8 +26,8 @@ window.LISTING = [
 
   { id: 6, layout: 'steps', mug: 'winterwald|Familie Weber|-10',
     kicker: 'So einfach geht’s', headline: 'In 3 Schritten zu|_deiner Tasse._',
-    steps: [['Design wählen', 'Winterwald, Plätzchenzeit oder Rentier.'],
-            ['Name & Jahr eintragen', 'Ins Personalisierungsfeld, z. B. „Lena, 2026“.'],
+    steps: [['Design wählen', 'Wunschtext, Winterwald, Plätzchenzeit oder Rentier.'],
+            ['Text eintragen', 'Name & Jahr oder dein Wunschtext ins Personalisierungsfeld.'],
             ['Wir gravieren & versenden', 'Mit dem Laser graviert, sicher verpackt.']] },
 
   { id: 7, layout: 'details', mug: 'rentier|Mia|-25',
