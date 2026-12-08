@@ -17,7 +17,7 @@ const design = p.get('design') || 'winterwald', name = p.get('name') || 'Lena', 
 const elev = +(p.get('elev') ?? 10), zoom = +(p.get('zoom') || 0);
 
 const R = 42, HGT = 100, CIRC = 2 * Math.PI * R, PXMM = 16;
-const ENG_W = 50, ENG_H = 44, ENG_CY = 57;          // Gravurfläche mm, Mitte in mm über Boden
+const ENG_W = 50, ENG_H = 44, ENG_CY = 60;          // Gravurfläche mm, Mitte in mm über Boden
 const CLAY_Y = 29;                                     // Glasurkante in mm
 const INK = '#9a9083';                                 // Gravurfarbe: grau-taupe, nach Foto der gleichen Tasse (gevadesign)
 const rnd = (a => () => { a = (a * 16807) % 2147483647; return a / 2147483647; })(12345);
@@ -62,7 +62,7 @@ async function outerTextures() {
   gr.fillStyle = '#5a5a5a'; gr.fillRect(0, 0, cw, ch); clayPath(gr); gr.fillStyle = '#f0f0f0'; gr.fill();
   gc.fillStyle = '#ffffff'; gc.fillRect(0, 0, cw, ch); clayPath(gc); gc.fillStyle = '#000'; gc.fill();
   // Gravur
-  const svg = G4Y_MUG.designSVG(design, { name, year, ink: INK, fontFaceCss: await fontCss() });
+  const svg = await G4Y_MUG.fitDesign(G4Y_MUG.designSVG(design, { name, year, ink: INK, fontFaceCss: await fontCss() }));
   const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); await img.decode();
   await new Promise(r => setTimeout(r, 150));
   const ew = ENG_W * PXMM, eh = ENG_H * PXMM, ex = 0.75 * cw - ew / 2, ey = yPx(ENG_CY + ENG_H / 2);

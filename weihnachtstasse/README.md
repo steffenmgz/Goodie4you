@@ -20,7 +20,8 @@ Alles für den neuen Artikel **Personalisierte Weihnachtstasse** auf Basis der P
 - Gravurfläche „front“: **591 × 520 px bei 300 DPI** (≈ 50 × 44 mm), Format **PNG**.
 - Einfarbig: Schwarz = wird graviert, Hintergrund transparent. Keine Farben, keine Verläufe.
 - Linien mindestens ~6 px (≈ 0,5 mm), kleinste Schrift ~28 px, damit die Gravur sauber wird.
-- Lange Namen werden automatisch kleiner gesetzt (getestet bis „Oma & Opa Müller“, 16 Zeichen).
+- Jedes Motiv wird automatisch so groß wie möglich und mittig in die Gravurfläche gesetzt (Rand 16 px ≈ 1,4 mm). Lange Namen werden kleiner gesetzt (getestet bis „Oma & Opa Müller“, 16 Zeichen).
+- In allen Mockups sitzt die Gravur mittig von vorn (Henkel rechts).
 
 | Design | Inhalt |
 |---|---|

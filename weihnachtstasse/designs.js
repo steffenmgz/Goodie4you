@@ -47,15 +47,15 @@
 
   // ── Design 1: Winterwald ───────────────────────────────────────────────
   function winterwald(name, year) {
-    let s = text(CX, 52, 'FROHE WEIHNACHTEN', 30, { serif: false, weight: 700, ls: 5 });
-    const ns = nameSize(name, 530, 140);
-    s += text(CX, 120 + ns * 0.72, name, ns, { italic: true });
-    s += text(CX, 150 + ns * 0.72 + 24, year, 30, { serif: false, weight: 500, ls: 10 });
-    const xs = [30, 78, 120, 168, 215, 262, 296, 330, 377, 424, 470, 515, 562];
+    let s = text(CX, 52, 'FROHE WEIHNACHTEN', 32, { serif: false, weight: 700, ls: 3.5 });
+    const ns = nameSize(name, 520, 185);
+    s += text(CX, 100 + ns * 0.72, name, ns, { italic: true });
+    s += text(CX, 128 + ns * 0.72 + 24, year, 32, { serif: false, weight: 500, ls: 10 });
+    const xs = [30, 78, 120, 168, 215, 262, 296, 330, 377, 424, 470, 515, 562].map(x => CX + (x - CX) * 0.82);
     const hs = [80, 105, 70, 118, 88, 110, 132, 110, 88, 118, 70, 105, 80];
     xs.forEach((x, i) => { s += tree(x, H - 14, hs[i]); });
-    s += `<rect x="0" y="${H - 18}" width="${W}" height="18"/>`;
-    s += flake(36, 44, 12) + flake(555, 44, 12) + flake(60, 300, 9) + flake(531, 300, 9);
+    s += `<rect x="${CX - 250}" y="${H - 18}" width="500" height="18" rx="9"/>`;
+    s += flake(CX - 238, 42, 11) + flake(CX + 238, 42, 11);
     return s;
   }
 
@@ -68,8 +68,8 @@
     const ns = nameSize(name, 530, 130);
     s += text(CX, 262 + ns * 0.78, name, ns);
     s += text(CX, 290 + ns * 0.78 + 34, 'WEIHNACHTEN ' + year, 30, { serif: false, weight: 700, ls: 6 });
-    s += `<path d="${starPath(80, 120, 20, -90, 0.45)}"/><path d="${starPath(510, 120, 20, -90, 0.45)}"/>`;
-    s += `<path d="${starPath(52, 60, 11, -90, 0.45)}"/><path d="${starPath(540, 60, 11, -90, 0.45)}"/>`;
+    s += `<path d="${starPath(CX - 125, 110, 18, -90, 0.45)}"/><path d="${starPath(CX + 125, 110, 18, -90, 0.45)}"/>`;
+    s += `<path d="${starPath(CX - 150, 60, 10, -90, 0.45)}"/><path d="${starPath(CX + 150, 60, 10, -90, 0.45)}"/>`;
     return s;
   }
 
@@ -87,8 +87,8 @@
     const ns = nameSize(name, 530, 120);
     s += text(CX, 330 + ns * 0.72, name, ns, { italic: true });
     s += text(CX, 354 + ns * 0.72 + 30, 'FROHE WEIHNACHTEN ' + year, 28, { serif: false, weight: 700, ls: 4 });
-    s += `<path d="${starPath(70, 230, 16, -90, 0.45)}"/><path d="${starPath(520, 230, 16, -90, 0.45)}"/>`;
-    s += `<path d="${starPath(105, 285, 9, -90, 0.45)}"/><path d="${starPath(486, 285, 9, -90, 0.45)}"/>`;
+    s += `<path d="${starPath(CX - 150, 230, 15, -90, 0.45)}"/><path d="${starPath(CX + 150, 230, 15, -90, 0.45)}"/>`;
+    s += `<path d="${starPath(CX - 125, 280, 8, -90, 0.45)}"/><path d="${starPath(CX + 125, 280, 8, -90, 0.45)}"/>`;
     return s;
   }
 
@@ -106,8 +106,9 @@
     let s = '';
     lines.forEach((l, i) => { s += text(CX, top + i * lh, l, fs, { italic: true }); });
     s += heart(CX, top + (lines.length - 1) * lh + 40, 62);
-    s += `<path d="${starPath(40, 40, 14, -90, 0.45)}"/><path d="${starPath(551, 40, 14, -90, 0.45)}"/>`;
-    s += `<path d="${starPath(72, 74, 8, -90, 0.45)}"/><path d="${starPath(519, 74, 8, -90, 0.45)}"/>`;
+    const hy = top + (lines.length - 1) * lh + 40 + 30;
+    s += `<path d="${starPath(CX - 70, hy, 13, -90, 0.45)}"/><path d="${starPath(CX + 70, hy, 13, -90, 0.45)}"/>`;
+    s += `<path d="${starPath(CX - 105, hy - 18, 7, -90, 0.45)}"/><path d="${starPath(CX + 105, hy - 18, 7, -90, 0.45)}"/>`;
     return s;
   }
 
@@ -122,8 +123,24 @@
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">` +
       `<style>${fontFaceCss} .st{stroke:${ink}}</style>` +
       (bg !== 'none' ? `<rect width="${W}" height="${H}" fill="${bg}"/>` : '') +
-      `<g fill="${ink}">` + DESIGNS[id].fn(name, year) + `</g></svg>`;
+      `<g class="art" fill="${ink}">` + DESIGNS[id].fn(name, year) + `</g></svg>`;
   }
 
-  root.G4Y_MUG = { W, H, DPI: 300, DESIGNS, designSVG };
+  // Im Browser: Motiv so groß wie möglich und mittig in die Gravurfläche setzen.
+  // margin = Sicherheitsabstand in px (16 px ≈ 1,4 mm), maxScale begrenzt sehr kurze Texte.
+  async function fitDesign(svg, { margin = 16, maxScale = 2.2 } = {}) {
+    const box = document.createElement('div');
+    box.style.cssText = 'position:absolute;left:-9999px;top:0;width:' + W + 'px;height:' + H + 'px';
+    box.innerHTML = svg; document.body.appendChild(box);
+    await document.fonts.ready; await new Promise(r => requestAnimationFrame(r));
+    const g = box.querySelector('g.art'), bb = g.getBBox(), pad = 5; // pad ≈ halbe Strichstärke
+    const bw = bb.width + 2 * pad, bh = bb.height + 2 * pad;
+    const k = Math.min((W - 2 * margin) / bw, (H - 2 * margin) / bh, maxScale);
+    const tx = W / 2 - k * (bb.x + bb.width / 2), ty = H / 2 - k * (bb.y + bb.height / 2);
+    g.setAttribute('transform', `translate(${tx.toFixed(2)} ${ty.toFixed(2)}) scale(${k.toFixed(4)})`);
+    g.querySelectorAll('[stroke-width]').forEach(e => e.setAttribute('vector-effect', 'none'));
+    const out = box.innerHTML; box.remove(); return out;
+  }
+
+  root.G4Y_MUG = { W, H, DPI: 300, DESIGNS, designSVG, fitDesign };
 })(typeof window !== 'undefined' ? window : globalThis);
