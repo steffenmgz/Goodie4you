@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Produkt-Szene Weihnachtstasse</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head><body>
+<script src="designs.js"></script>
+<script type="module">
+// scene.html?id=1..10&s=2000 – fotorealistisch angelegte Produktszenen mit der echten Gravur (3D, prozedural)
+import * as THREE from 'three';
+import { RoomEnvironment } from './vendor/RoomEnvironment.js';
+import { buildMug, HGT } from './mugkit.js';
+import * as P from './props.js';
+import { SCENES } from './scenes.js';
+
+const q = new URLSearchParams(location.search), id = +q.get('id') || 1, S = +q.get('s') || 2000;
+const cfg = SCENES.find(s => s.id === id);
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(S, S); renderer.setPixelRatio(1);
+renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = cfg.exposure ?? 1;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = cfg.env ?? 0.8;
+const key = new THREE.DirectionalLight(cfg.keyColor ?? 0xfff2e2, cfg.key ?? 1.8);
+key.position.set(...(cfg.keyPos ?? [-260, 330, 230])); key.castShadow = true;
+key.shadow.mapSize.set(4096, 4096); key.shadow.radius = 10; key.shadow.blurSamples = 25; key.shadow.bias = -0.0004;
+Object.assign(key.shadow.camera, { left: -450, right: 450, top: 450, bottom: -450, near: 10, far: 1400 });
+scene.add(key);
+const rim = new THREE.DirectionalLight(cfg.rimColor ?? 0xffffff, cfg.rim ?? 0.5); rim.position.set(260, 160, -260); scene.add(rim);
+
+// Tisch + Hintergrund
+const bd = cfg.backdrop || {};
+const fogCol = new THREE.Color(bd.bottom ?? '#e3d6c3');
+const gt = P.surface(cfg.surface || 'linen');
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(2400, 2400), new THREE.MeshStandardMaterial({ map: gt, roughness: cfg.surfaceRough ?? 0.85, envMapIntensity: 0.45 }));
+gt.repeat.multiplyScalar(2400 / 1000);
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+const shade = new THREE.Mesh(new THREE.PlaneGeometry(2400, 2400), new THREE.ShadowMaterial({ opacity: cfg.shadow ?? 0.22 }));
+shade.rotation.x = -Math.PI / 2; shade.position.y = 0.2; shade.receiveShadow = true; scene.add(shade);
+
+// Inhalte
+const put = (o, [x = 0, y = 0, z = 0] = [], ry = 0, s = 1) => { o.position.set(x, y, z); o.rotation.y += ry * Math.PI / 180; o.scale.multiplyScalar(s); scene.add(o); return o; };
+const api = {
+  THREE, P, put,
+  mug: async (o, pos, turn = 0) => put(await buildMug(o), pos, -turn),
+};
+await cfg.build(api);
+
+// Kamera
+const c = cfg.cam, cam = new THREE.PerspectiveCamera(c.fov ?? 24, 1, 10, 4000);
+const er = c.elev * Math.PI / 180, az = (c.az ?? 0) * Math.PI / 180, t = c.target ?? [0, HGT * 0.47, 0];
+cam.position.set(t[0] + Math.sin(az) * Math.cos(er) * c.dist, t[1] + Math.sin(er) * c.dist, t[2] + Math.cos(az) * Math.cos(er) * c.dist);
+cam.lookAt(...t);
+// Hintergrund füllt den Bildausschnitt in fester Entfernung; Tisch läuft im Nebel in ihn hinein
+const Db = c.dist * (c.back ?? 2.4), dir = new THREE.Vector3(); cam.getWorldDirection(dir);
+const bs = 2 * Db * Math.tan((c.fov ?? 24) * Math.PI / 360) * 1.15;
+const back = new THREE.Mesh(new THREE.PlaneGeometry(bs, bs), new THREE.MeshBasicMaterial({ map: P.backdrop(bd), fog: false, toneMapped: false }));
+back.position.copy(cam.position).addScaledVector(dir, Db); back.quaternion.copy(cam.quaternion); scene.add(back);
+scene.fog = new THREE.Fog(fogCol, c.dist * (c.fogNear ?? 1.15), Db * 0.92);
+renderer.render(scene, cam);
+
+// Weiche Vignette + leichte Körnung wie ein Foto
+const out = document.createElement('canvas'); out.width = out.height = S; const g = out.getContext('2d');
+g.drawImage(renderer.domElement, 0, 0);
+const vg = g.createRadialGradient(S / 2, S * 0.45, S * 0.35, S / 2, S / 2, S * 0.78);
+vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, `rgba(40,25,10,${cfg.vignette ?? 0.22})`); g.fillStyle = vg; g.fillRect(0, 0, S, S);
+const id2 = g.getImageData(0, 0, S, S), d = id2.data; let sd = 7;
+for (let i = 0; i < d.length; i += 4) { sd = (sd * 16807) % 2147483647; const n = (sd / 2147483647 - 0.5) * 7; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
+g.putImageData(id2, 0, 0);
+renderer.domElement.replaceWith(out); out.id = 'out';
+document.body.dataset.ready = 1;
+</script></body></html>
