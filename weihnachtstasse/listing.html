@@ -39,9 +39,12 @@ h1 em{font-style:italic;color:var(--green)}
 .left .kicker{margin-bottom:28px}
 .feature .left{top:auto;bottom:240px}
 .feature .sub{margin-top:36px}
-.inset{position:absolute;border-radius:50%;background:#fff;box-shadow:0 30px 70px rgba(0,0,0,.08);overflow:hidden}
+.inset{position:absolute;border-radius:50%;background:#f6f3ee;box-shadow:0 30px 70px rgba(0,0,0,.10)}
+.inset .ci{position:absolute;inset:0;border-radius:50%;overflow:hidden}
+.zoom{position:absolute;right:-260px;top:-230px;width:1650px;height:1650px;border-radius:50%;overflow:hidden;background:#f6f3ee;box-shadow:0 40px 90px rgba(0,0,0,.10)}
+.zoom img{width:100%;height:100%;object-fit:cover}
 .inset img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.inset small{position:absolute;bottom:58px;left:0;right:0;text-align:center;font-size:28px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-dark)}
+.inset small{position:absolute;bottom:-64px;left:0;right:0;text-align:center;font-size:28px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-dark)}
 </style></head><body><div id="img"></div>
 <script src="listing.js"></script>
 <script>
@@ -68,20 +71,19 @@ switch (L.layout) {
     h += `<div class="head"><div class="kicker">${esc(L.kicker)}</div><h1>${head(L.headline)}</h1></div>`;
     L.mugs.forEach((m,i)=>{ h += mug(m, -150 + i*640, 520, 1080) + `<div class="label" style="left:${30+i*640}px;width:660px;top:1440px">${esc(L.labels[i])}<small>Design ${i+1}</small></div>`; });
     h += logo; break;
-  case 'sides':
-    h += `<div class="head"><div class="kicker">${esc(L.kicker)}</div><h1>${head(L.headline)}</h1></div>`;
-    L.mugs.forEach((m,i)=>{ h += mug(m, -40 + i*960, 560, 1120) + `<div class="label" style="left:${i*1000}px;width:1000px;top:1560px;font-size:56px">${esc(L.labels[i])}</div>`; });
-    h += logo; break;
+  case 'detail':
+    h += `<div class="zoom">${'<img src="'+src(L.mug)+'">'}</div>`
+      + `<div class="left" style="top:auto;bottom:200px;width:820px"><div class="kicker">${esc(L.kicker)}</div><h1>${head(L.headline)}</h1><p class="sub" style="margin-top:36px">${esc(L.sub)}</p></div>` + logo; break;
   case 'feature': {
     const f = L.flip;
     h += mug(L.mug, f ? -80 : 520, 80, 1560)
-      + `<div class="inset" style="${f ? 'right' : 'left'}:110px;top:140px;width:560px;height:560px">${'<img src="'+src(L.mug2)+'">'}<small>Rückseite</small></div>`
+      + `<div class="inset" style="${f ? 'right' : 'left'}:110px;top:140px;width:560px;height:560px"><div class="ci"><img src="${src(L.mug2)}" style="object-fit:cover"></div><small>${esc(L.insetLabel||'')}</small></div>`
       + `<div class="left" style="${f ? 'left:auto;right:130px;text-align:right' : ''}"><div class="kicker">${esc(L.kicker)}</div><h1>${head(L.headline)}</h1><p class="sub">${esc(L.sub)}</p></div>`;
     h = `<div class="feature" style="position:absolute;inset:0">${h}</div>`; break; }
   case 'steps':
     h += `<div class="left"><div class="kicker">${esc(L.kicker)}</div><h1>${head(L.headline)}</h1></div>`
       + `<div class="steps">${L.steps.map((s,i)=>`<div class="step"><div class="num">${i+1}</div><div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div></div>`).join('')}</div>`
-      + mug(L.mug, 900, 620, 1250) + logo; break;
+      + mug(L.mug, 800, 620, 1250) + logo; break;
   case 'details':
     h += `<div class="left"><div class="kicker">${esc(L.kicker)}</div><h1>${head(L.headline)}</h1></div>`
       + `<div class="facts">${L.facts.map(f=>`<div class="fact"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('')}</div>`
