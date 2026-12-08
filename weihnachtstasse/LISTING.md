@@ -9,16 +9,16 @@ Einkauf laut Print-Labs: 6,77 € (Stand 08.12.2026, ohne Versand). Stellen mit 
 ## Titel (Etsy, max. 140 Zeichen)
 
 ```
-Weihnachtstasse mit Namen graviert | Personalisierte Tasse Steingut | Geschenk Weihnachten 2026 Wichteln | Winterwald Plätzchen Rentier
+Weihnachtstasse mit Namen graviert | Personalisierte Keramiktasse 360 ml spülmaschinenfest | Geschenk Weihnachten Wichteln Familie
 ```
-(135 Zeichen)
+(130 Zeichen)
 
 **Kurzer Titel (Website/Shop):** Personalisierte Weihnachtstasse mit Namen
 
 ## Tags (13 Stück, je max. 20 Zeichen)
 
 ```
-weihnachtstasse, tasse mit namen, tasse graviert, tasse personalisiert, weihnachtsgeschenk, wichtelgeschenk, tasse weihnachten, geschenk mit namen, steingut tasse, gravur tasse, rentier tasse, namenstasse, familiengeschenk
+weihnachtstasse, tasse mit namen, tasse graviert, tasse personalisiert, weihnachtsgeschenk, wichtelgeschenk, tasse weihnachten, geschenk mit namen, keramiktasse, spülmaschinenfest, rentier tasse, namenstasse, familiengeschenk
 ```
 
 ## Kategorie & Attribute (Etsy)
@@ -39,7 +39,7 @@ weihnachtstasse, tasse mit namen, tasse graviert, tasse personalisiert, weihnach
 |---|---|
 | Design | Winterwald · Plätzchenzeit · Rentier |
 
-Preis: ⚠ festlegen (gleich für alle Designs). Mengenrabatt bei Bedarf über Etsy-Aktion, nicht im Text versprechen.
+Preis: ⚠ festlegen (gleich für alle Designs) – Kalkulation siehe `KONKURRENZ.md`. Mengenrabatt bei Bedarf über Etsy-Aktion, nicht im Text versprechen.
 
 ## Personalisierung: Hinweis für Käufer (max. 256 Zeichen)
 
@@ -103,6 +103,13 @@ Da jede Tasse personalisiert ist, ist sie vom Umtausch ausgeschlossen. Sollte de
 💬 Fragen? Schreib uns gern eine Nachricht – wir antworten schnell!
 
 goodie4you – persönliche Geschenke mit Herz
+
+Hersteller / verantwortliche Person (EU):
+⚠ Firmenname
+⚠ Straße Nr.
+⚠ PLZ Ort
+Germany
+⚠ Kontakt-E-Mail
 ```
 
 ---
