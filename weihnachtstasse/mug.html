@@ -30,7 +30,7 @@ function b64(url) {
   });
 }
 async function fontCss() {
-  const f = [['Playfair Display', 'normal', 400, 'playfair-display-latin-400-normal'], ['Playfair Display', 'italic', 400, 'playfair-display-latin-400-italic'],
+  const f = [['Amatic SC', 'normal', 700, 'amatic-sc-latin-700-normal'], ['Playfair Display', 'normal', 400, 'playfair-display-latin-400-normal'], ['Playfair Display', 'italic', 400, 'playfair-display-latin-400-italic'],
     ['DM Sans', 'normal', 500, 'dm-sans-latin-500-normal'], ['DM Sans', 'normal', 700, 'dm-sans-latin-700-normal']];
   let css = '';
   for (const [fam, st, wt, file] of f) css += `@font-face{font-family:'${fam}';font-style:${st};font-weight:${wt};src:url(data:font/woff2;base64,${await b64('assets/fonts/' + file + '.woff2')}) format('woff2')}`;
@@ -50,8 +50,8 @@ async function outerTextures() {
   const mk = () => { const c = document.createElement('canvas'); c.width = cw; c.height = ch; return [c, c.getContext('2d')]; };
   const [col, g] = mk(), [rough, gr] = mk(), [coat, gc] = mk();
   const yPx = mm => ch - mm * PXMM;
-  // Glasurkante (leicht wellig)
-  const edge = []; for (let x = 0; x <= cw; x += 20) edge.push([x, yPx(CLAY_Y + Math.sin(x / 210) * 0.9 + Math.sin(x / 57 + 1) * 0.4 + (rnd() - 0.5) * 0.3)]);
+  // Glasurkante (gerade, wie beim Referenzfoto)
+  const edge = []; for (let x = 0; x <= cw; x += 20) edge.push([x, yPx(CLAY_Y + (rnd() - 0.5) * 0.15)]);
   const clayPath = ctx => { ctx.beginPath(); ctx.moveTo(0, ch); edge.forEach(([x, y]) => ctx.lineTo(x, y)); ctx.lineTo(cw, ch); ctx.closePath(); };
   g.fillStyle = '#f6f3ee'; g.fillRect(0, 0, cw, ch);
   speckle(g, cw, ch, 0.0008, PXMM / 4);

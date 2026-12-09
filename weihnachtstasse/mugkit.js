@@ -16,7 +16,7 @@ function b64(url) {
 let FONTS;
 async function fontCss() {
   if (FONTS) return FONTS;
-  const f = [['Playfair Display', 'normal', 400, 'playfair-display-latin-400-normal'], ['Playfair Display', 'italic', 400, 'playfair-display-latin-400-italic'],
+  const f = [['Amatic SC', 'normal', 700, 'amatic-sc-latin-700-normal'], ['Playfair Display', 'normal', 400, 'playfair-display-latin-400-normal'], ['Playfair Display', 'italic', 400, 'playfair-display-latin-400-italic'],
     ['DM Sans', 'normal', 500, 'dm-sans-latin-500-normal'], ['DM Sans', 'normal', 700, 'dm-sans-latin-700-normal']];
   let css = '';
   for (const [fam, st, wt, file] of f) css += `@font-face{font-family:'${fam}';font-style:${st};font-weight:${wt};src:url(data:font/woff2;base64,${await b64('assets/fonts/' + file + '.woff2')}) format('woff2')}`;

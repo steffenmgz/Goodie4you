@@ -112,7 +112,19 @@
     return s;
   }
 
+  // ── Design „Herz“ (aktuelles Design, nach Referenzfoto) ──────────────
+  // Wunschtext in schmalen Handschrift-Großbuchstaben (Amatic SC Bold), darunter ein Herz. Umbruch mit „/“.
+  function herz(txt) {
+    const lines = String(txt).split('/').map(l => l.trim().toUpperCase()).filter(Boolean).slice(0, 3);
+    const fs = 118, lh = fs * 1.02;
+    let s = '';
+    lines.forEach((l, i) => { s += `<text x="${CX}" y="${i * lh}" font-family="'Amatic SC'" font-weight="700" font-size="${fs}" text-anchor="middle" letter-spacing="4">${esc(l)}</text>`; });
+    s += heart(CX, (lines.length - 1) * lh + 52, 66);
+    return s;
+  }
+
   const DESIGNS = {
+    herz: { label: 'Wunschtext mit Herz', fn: herz },
     wunschtext: { label: 'Wunschtext', fn: wunschtext },
     winterwald: { label: 'Winterwald', fn: winterwald },
     plaetzchen: { label: 'Plätzchenzeit', fn: plaetzchen },

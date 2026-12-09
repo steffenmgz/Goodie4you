@@ -42,7 +42,9 @@ node export.js druck winterwald "Familie Weber" 2026   # Gravurdatei für eine B
 node export.js druck wunschtext "Beste Mama/der Welt"   # Wunschtext, „/“ = Zeilenumbruch
 ```
 
-Benötigt Node und Playwright mit Chromium. three.js liegt unter `vendor/` (MIT-Lizenz).
+Benötigt Node und Playwright mit Chromium. three.js liegt unter `vendor/` (MIT-Lizenz). Schrift Amatic SC (SIL Open Font License) für das Design „herz“.
+
+**Seit 12/2026 gibt es nur noch ein Design: `herz`** (Wunschtext in Handschrift-Großbuchstaben + Herz, nach Referenzfoto). Kunden-Gravurdatei: `node export.js druck herz "Beste/Oma"`.
 
 ## Vor dem Veröffentlichen prüfen ⚠
 
