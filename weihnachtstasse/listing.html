@@ -70,7 +70,7 @@ switch (L.layout) {
   case 'trio':
     h += `<div class="head"><div class="kicker">${esc(L.kicker)}</div><h1>${head(L.headline)}</h1></div>`;
     { const n = L.mugs.length, step = n === 4 ? 480 : 640, size = n === 4 ? 840 : 1080, x0 = n === 4 ? -120 : -150, lw = n === 4 ? 500 : 660, lx0 = n === 4 ? 0 : 30;
-      L.mugs.forEach((m,i)=>{ h += mug(m, x0 + i*step, n === 4 ? 620 : 520, size) + `<div class="label" style="left:${lx0+i*step+(n===4?10:0)}px;width:${lw}px;top:${n===4?1410:1440}px;font-size:${n===4?56:64}px">${esc(L.labels[i])}<small>${esc(L.small||'Design')} ${i+1}</small></div>`; }); }
+      L.mugs.forEach((m,i)=>{ h += mug(m, x0 + i*step, n === 4 ? 620 : 520, size) + `<div class="label" style="left:${lx0+i*step+(n===4?10:0)}px;width:${lw}px;top:${n===4?1410:1440}px;font-size:${n===4?56:64}px">${esc(L.labels[i])}<small>${L.smalls ? esc(L.smalls[i]) : esc(L.small||'Design') + ' ' + (i+1)}</small></div>`; }); }
     h += logo; break;
   case 'detail':
     h += `<div class="zoom">${'<img src="'+src(L.mug)+'">'}</div>`

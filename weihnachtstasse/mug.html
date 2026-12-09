@@ -15,11 +15,18 @@ const p = new URLSearchParams(location.search);
 const W = +p.get('w') || 1600, H = +p.get('h') || 1600;
 const design = p.get('design') || 'winterwald', name = p.get('name') || 'Lena', year = p.get('year') || '2026';
 const elev = +(p.get('elev') ?? 10), zoom = +(p.get('zoom') || 0);
+// Glasurfarben: color=weiss|grau|schwarz (Sprenkel dunkel auf Weiß, hell auf Grau/Schwarz; Gravur jeweils passend)
+const COLORS = {
+  weiss:   { glaze: '#f6f3ee', light: false, ink: '#9a9083' },
+  grau:    { glaze: '#8d8e8e', light: true,  ink: '#5f5850' },
+  schwarz: { glaze: '#1e1e1f', light: true,  ink: '#c8b59b' },
+};
+const COL = COLORS[p.get('color')] || COLORS.weiss;
 
 const R = 42, HGT = 100, CIRC = 2 * Math.PI * R, PXMM = 16;
 const ENG_W = 50, ENG_H = 44, ENG_CY = 60;          // Gravurfläche mm, Mitte in mm über Boden
 const CLAY_Y = 29;                                     // Glasurkante in mm
-const INK = '#9a9083';                                 // Gravurfarbe: grau-taupe, nach Foto der gleichen Tasse (gevadesign)
+const INK = COL.ink;                                 // Gravurfarbe: grau-taupe, nach Foto der gleichen Tasse (gevadesign)
 const rnd = (a => () => { a = (a * 16807) % 2147483647; return a / 2147483647; })(12345);
 
 function b64(url) {
@@ -40,7 +47,8 @@ function speckle(g, w, h, density, scale) {
   const n = w * h * density;
   for (let i = 0; i < n; i++) {
     const x = rnd() * w, y = rnd() * h, r = (0.25 + rnd() * rnd() * 1.1) * scale;
-    g.fillStyle = `rgba(${40 + rnd() * 40},${35 + rnd() * 30},${30 + rnd() * 25},${0.55 + rnd() * 0.4})`;
+    g.fillStyle = COL.light ? `rgba(${225 + rnd() * 30},${222 + rnd() * 30},${215 + rnd() * 30},${0.55 + rnd() * 0.4})`
+                            : `rgba(${40 + rnd() * 40},${35 + rnd() * 30},${30 + rnd() * 25},${0.55 + rnd() * 0.4})`;
     g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
   }
 }
@@ -53,7 +61,7 @@ async function outerTextures() {
   // Glasurkante (gerade, wie beim Referenzfoto)
   const edge = []; for (let x = 0; x <= cw; x += 20) edge.push([x, yPx(CLAY_Y + (rnd() - 0.5) * 0.15)]);
   const clayPath = ctx => { ctx.beginPath(); ctx.moveTo(0, ch); edge.forEach(([x, y]) => ctx.lineTo(x, y)); ctx.lineTo(cw, ch); ctx.closePath(); };
-  g.fillStyle = '#f6f3ee'; g.fillRect(0, 0, cw, ch);
+  g.fillStyle = COL.glaze; g.fillRect(0, 0, cw, ch);
   speckle(g, cw, ch, 0.0008, PXMM / 4);
   clayPath(g); g.fillStyle = '#cfb79c'; g.fill();
   for (let i = 0; i < 9000; i++) { g.fillStyle = `rgba(${150 + rnd() * 60},${110 + rnd() * 50},${80 + rnd() * 40},.18)`; const x = rnd() * cw, y = yPx(rnd() * CLAY_Y); g.fillRect(x, y, 2 + rnd() * 3, 2 + rnd() * 3); }
@@ -76,7 +84,7 @@ async function outerTextures() {
 }
 function speckleTexture() {
   const c = document.createElement('canvas'); c.width = c.height = 1024; const g = c.getContext('2d');
-  g.fillStyle = '#f6f3ee'; g.fillRect(0, 0, 1024, 1024); speckle(g, 1024, 1024, 0.0008, 4);
+  g.fillStyle = COL.glaze; g.fillRect(0, 0, 1024, 1024); speckle(g, 1024, 1024, 0.0008, 4);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
 }
 

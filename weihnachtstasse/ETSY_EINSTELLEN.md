@@ -8,7 +8,7 @@ Etsy-Shop-Manager → **Angebote → + Angebot hinzufügen**.
 | Nr. | Datei | Alt-Text (beim Bild unter „Alt-Text hinzufügen“) |
 |---|---|---|
 | 1 | `01_weihnachtstasse.jpg` | Weiße Steingut-Tasse mit Sprenkeln und beigem Tonfuß, graviert mit „Dein Wunschtext“, Herz und Sternen, neben Kerze und Tannenzweig |
-| 2 | `02_weihnachtstasse.jpg` | Vier Tassen mit Textideen in Handschrift und Herz: Lieblingsmensch, Beste Mama, Frohe Weihnachten, Lena 2026 |
+| 2 | `02_weihnachtstasse.jpg` | Drei gravierte Tassen in Grau, Weiß und Schwarz: Lieblingsoma, Beste Mama, Bester Papa, jeweils mit Herz |
 | 3 | `03_weihnachtstasse.jpg` | Weihnachtstasse mit Rentier-Gravur, Name Mia und „Frohe Weihnachten 2026“ |
 | 4 | `04_weihnachtstasse.jpg` | Tasse Plätzchenzeit mit Lebkuchenstern, „Plätzchen-Profi Paul“ und Zimtsternen |
 | 5 | `05_weihnachtstasse.jpg` | Tasse Winterwald mit „Frohe Weihnachten“, Name Lena, 2026 und Tannenwald |
@@ -19,9 +19,9 @@ Etsy-Shop-Manager → **Angebote → + Angebot hinzufügen**.
 | 10 | `10_weihnachtstasse.jpg` | Tasse Plätzchen-Profi Paul in der Weihnachtsbäckerei mit Ausstecher |
 | 11 | `11_weihnachtstasse.jpg` | Weihnachtstasse Rentier Mia mit Laterne und Tannenzapfen |
 | 12 | `12_weihnachtstasse.jpg` | Tasse mit Wunschtext, Herz und Sternen in zwei Händen |
-| 13 | `13_weihnachtstasse.jpg` | Anleitung: Text ausdenken, ins Personalisierungsfeld eintragen, wir gravieren und versenden |
-| 14 | `14_weihnachtstasse.jpg` | Details der Steingut-Tasse: 360 ml, Lasergravur, spülmaschinengeeignet, 326 g |
-| 15 | `15_weihnachtstasse.jpg` | Vier Tassen mit Herz und den Namen Mama, Papa, Lena und Paul als Familiengeschenk |
+| 13 | `13_weihnachtstasse.jpg` | Anleitung: Farbe wählen, Text eintragen, wir gravieren und versenden |
+| 14 | `14_weihnachtstasse.jpg` | Details der Steingut-Tasse: 360 ml, 3 Farben, Lasergravur, spülmaschinengeeignet, 326 g |
+| 15 | `15_weihnachtstasse.jpg` | Vier Tassen in Weiß, Schwarz und Grau mit Herz und den Namen Mama, Papa, Lena und Paul als Familiengeschenk |
 Bild 1 ist das Titelbild. Bildausschnitt (Thumbnail) mittig auf die Tasse setzen.
 
 ## 2. Angebotsdetails

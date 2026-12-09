@@ -48,9 +48,9 @@ async function druck(b, design, name, year, file) {
   const specs = [...new Set(items.flatMap(l => [l.mug, l.mug2, ...(l.mugs || [])].filter(Boolean)))];
   fs.mkdirSync(path.join(dir, 'out/mugs'), { recursive: true });
   for (const s of specs) {
-    const [design, name, turn = 0, zoom = 0] = s.split('|');
+    const [design, name, turn = 0, zoom = 0, color = 'weiss'] = s.split('|');
     const p = await b.newPage({ viewport: { width: 1600, height: 1600 } });
-    await p.goto(url('mug.html') + `?w=1600&h=1600&design=${design}&name=${encodeURIComponent(name)}&turn=${turn}&zoom=${zoom}`);
+    await p.goto(url('mug.html') + `?w=1600&h=1600&design=${design}&name=${encodeURIComponent(name)}&turn=${turn}&zoom=${zoom}&color=${color}`);
     await p.waitForSelector('body[data-ready="1"]', { timeout: 60000 });
     await p.screenshot({ path: path.join(dir, 'out/mugs', mugFile(s)), omitBackground: true });
     await p.close(); console.log('✓ mug', s);
