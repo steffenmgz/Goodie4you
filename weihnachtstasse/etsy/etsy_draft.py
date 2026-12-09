@@ -141,7 +141,7 @@ def cmd_create():
         s, r = etsy('POST', f'/shops/{sid}/listings/{lid}/images', raw=body, ctype=f'multipart/form-data; boundary={b}')
         print(f'  Bild {rank}:', 'ok' if s < 300 else 'Fehler'); time.sleep(0.3)
     products = [{'sku': f'G4Y-XMAS-MUG-{i+1}', 'property_values': [{'property_id': 513, 'property_name': 'Design', 'value_ids': [], 'values': [d]}],
-                 'offerings': [{'price': PRICE, 'quantity': 999, 'is_enabled': True}]} for i, d in enumerate(DESIGNS)]
+                 'offerings': [dict({'price': PRICE, 'quantity': 999, 'is_enabled': True}, **({'readiness_state_id': ready} if ready else {}))]} for i, d in enumerate(DESIGNS)]
     s, r = etsy('PUT', f'/listings/{lid}/inventory', {'products': products, 'price_on_property': [], 'quantity_on_property': [], 'sku_on_property': []}, form=False)
     print('  Varianten Design:', 'ok' if s < 300 else 'Fehler')
     print(f'Fertig. Entwurf prüfen: https://www.etsy.com/your/shops/me/listing-editor/edit/{lid}')
