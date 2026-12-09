@@ -92,12 +92,11 @@ Wir gravieren genau so, wie du es schreibst. Bitte prüfe Schreibweise, Groß-/K
 • Für den Adventskalender oder Nikolausstiefel
 • Für die ganze Familie: Mama, Papa, Kinder, Oma und Opa jeweils mit eigenem Namen
 • Kleines Dankeschön für Erzieher:innen, Lehrer:innen oder Kolleg:innen
-⚠ Nur wenn angeboten: Optional mit Geschenkbox
 
 🚚 PRODUKTION & VERSAND
 
-Jede Tasse wird nach deiner Bestellung einzeln für dich graviert. Produktion ca. ⚠ X Werktage, Versand ca. ⚠ X Werktage.
-⚠ Letzter Bestelltag für Lieferung vor Weihnachten: ⚠ TT.12.2026
+Jede Tasse wird nach deiner Bestellung einzeln für dich graviert und innerhalb von 3–4 Werktagen versendet (aus Deutschland).
+🎄 Bestelle bis zum 16.12.2026, damit deine Tasse rechtzeitig vor Weihnachten ankommt.
 
 Da jede Tasse personalisiert ist, ist sie vom Umtausch ausgeschlossen. Sollte deine Tasse beschädigt ankommen, schick uns einfach ein Foto – wir kümmern uns sofort um Ersatz.
 
@@ -105,12 +104,12 @@ Da jede Tasse personalisiert ist, ist sie vom Umtausch ausgeschlossen. Sollte de
 
 goodie4you – persönliche Geschenke mit Herz
 
-Hersteller / verantwortliche Person (EU):
-⚠ Firmenname
-⚠ Straße Nr.
-⚠ PLZ Ort
-Germany
-⚠ Kontakt-E-Mail
+Hersteller (Produktsicherheit / GPSR):
+Printlabs GmbH
+Neuseser Str. 19
+90455 Nürnberg
+Deutschland
+info@print-labs.de
 ```
 
 ---

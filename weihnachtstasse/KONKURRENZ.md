@@ -55,3 +55,15 @@ Grobe Rechnung pro Tasse, ohne Versand und vor Umsatzsteuer
 2. **Bearbeitungszeit kurz halten**, damit Etsy ein frühes Lieferdatum zeigt. Heute ist der 08.12. – der Artikel
    muss in den nächsten Tagen online sein, sonst ist das Weihnachtsgeschäft vorbei.
 3. Optional eine **4. Variante „Eigener Wunschtext“** (im Weihnachtslook), um auch diese Suche mitzunehmen.
+
+## Nachtrag 09.12.2026: echte Print-Labs-Versandkosten
+
+Laut print-labs.de/versandpreise (Inland): Kleinpaket 2,86 €, Paket 3,59 €. Käufer zahlt 4,99 € Versand.
+Etsy-Gebühren auf Artikel + Versand: 6,5 % Transaktion, 4 % + 0,30 € Zahlung, 0,19 € Einstellgebühr.
+
+| Verkaufspreis | Gewinn je Tasse (Paket 3,59 €) | (Kleinpaket 2,86 €) |
+|---|---|---|
+| 6,71 € | ca. −0,38 € | ca. +0,35 € |
+| 7,90 € | ca. +0,68 € | ca. +1,41 € |
+| 12,90 € | ca. +5,16 € | ca. +5,89 € |
+| 14,90 € | ca. +6,95 € | ca. +7,68 € |

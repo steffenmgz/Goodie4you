@@ -34,7 +34,8 @@ Bild 1 ist das Titelbild. Bildausschnitt (Thumbnail) mittig auf die Tasse setzen
 | Wann wurde es hergestellt? | Auf Bestellung (Made to order) |
 | Kategorie | Tassen (Haus & Wohnen › Küche & Essen › Trinkgeschirr › Tassen) |
 | Attribute | Feiertag: Weihnachten · Hauptfarbe: Weiß · Zweitfarbe: Beige · Material: Keramik |
-| Beschreibung | aus `LISTING.md` – vorher alle ⚠ ausfüllen |
+| Beschreibung | aus `LISTING.md` |
+| Produktsicherheit (GPSR) | Hersteller: Printlabs GmbH, Neuseser Str. 19, 90455 Nürnberg, Deutschland, info@print-labs.de |
 | Tags | die 13 Tags aus `LISTING.md` |
 | Materialien | Keramik, Steingut |
 
@@ -50,13 +51,13 @@ Bild 1 ist das Titelbild. Bildausschnitt (Thumbnail) mittig auf die Tasse setzen
 
 ## 5. Versand & Rückgabe
 
-- Versandprofil: ⚠ vorhandenes Tassen-Profil wählen (Paket, Bearbeitungszeit ⚠ __ Werktage)
+- Versandprofil: Deutschland 4,99 €, Bearbeitungszeit 3–4 Werktage, Versand ab Nürnberg (Print-Labs, DHL)
 - Paketgewicht ca. 0,6 kg inkl. Verpackung · Maße ca. 15 × 15 × 12 cm ⚠ prüfen
 - Rückgabe: personalisiert → keine Rückgabe (Etsy-Standard für Personalisiertes)
 
 ## 6. Vor dem Veröffentlichen prüfen
 
-- [ ] Alle ⚠ in der Beschreibung ausgefüllt (Produktionszeit, letzter Bestelltag, Herstelleradresse)
+- [x] Produktionszeit, letzter Bestelltag (16.12.2026) und Hersteller (Printlabs GmbH) stehen in der Beschreibung
 - [ ] Preis und Versandprofil gesetzt
 - [ ] Vorschau auf dem Handy angesehen
 - [ ] Erst als **Entwurf speichern**, dann veröffentlichen
