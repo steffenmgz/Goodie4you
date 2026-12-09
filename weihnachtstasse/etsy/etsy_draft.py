@@ -103,7 +103,8 @@ def find_taxonomy():
 def ensure_shipping(sid):
     s, r = etsy('GET', f'/shops/{sid}/shipping-profiles')
     for p in r.get('results', []):
-        if abs(float(p.get('shipping_profile_destinations', [{}])[0].get('primary_cost', {}).get('amount', 0)) / 100 - SHIPPING_DE) < 0.01 if p.get('shipping_profile_destinations') else False:
+        de = [d for d in p.get('shipping_profile_destinations', []) if d.get('destination_country_iso') == 'DE']
+        if de and abs(de[0]['primary_cost']['amount'] / de[0]['primary_cost']['divisor'] - SHIPPING_DE) < 0.01:
             print('  Versandprofil vorhanden:', p['title']); return p['shipping_profile_id']
     s, p = etsy('POST', f'/shops/{sid}/shipping-profiles', {'title': 'Tasse Deutschland 4,99 €', 'origin_country_iso': 'DE', 'primary_cost': SHIPPING_DE,
                'secondary_cost': SHIPPING_DE, 'destination_country_iso': 'DE', 'min_processing_time': PROC_MIN, 'max_processing_time': PROC_MAX,
@@ -114,10 +115,11 @@ def ensure_readiness(sid):
     s, r = etsy('GET', f'/shops/{sid}/readiness-state-definitions')
     if s >= 300: return None
     for d in r.get('results', []):
-        if d.get('readiness_state') == 'made_to_order' and d.get('min_processing_time') == PROC_MIN and d.get('max_processing_time') == PROC_MAX: return d['readiness_state_id']
+        if d.get('readiness_state') == 'made_to_order' and d.get('min_processing_days') == PROC_MIN and d.get('max_processing_days') == PROC_MAX:
+            print('  Bearbeitungsprofil vorhanden:', d.get('processing_days_display_label')); return d['readiness_state_id']
     s, d = etsy('POST', f'/shops/{sid}/readiness-state-definitions', {'readiness_state': 'made_to_order', 'min_processing_time': PROC_MIN,
                'max_processing_time': PROC_MAX, 'processing_time_unit': 'days'})
-    return d.get('readiness_state_id')
+    print('  Bearbeitungsprofil angelegt:', d.get('readiness_state_id'), d.get('processing_days_display_label')); return d.get('readiness_state_id')
 
 def cmd_create():
     sid = shop_id(); title, tags, pers, desc = listing_texts()
@@ -125,15 +127,18 @@ def cmd_create():
     ship = ensure_shipping(sid); ready = ensure_readiness(sid)
     s, pp = etsy('GET', f'/shops/{sid}/production-partners'); partners = [p['production_partner_id'] for p in pp.get('results', []) if 'print' in p.get('partner_name', '').lower()]
     data = {'quantity': 999, 'title': title, 'description': desc, 'price': PRICE, 'who_made': 'i_did', 'when_made': 'made_to_order',
-            'taxonomy_id': tax[0], 'shipping_profile_id': ship, 'tags': tags, 'materials': ['Keramik', 'Steingut'], 'is_supply': 'false',
-            'type': 'physical', 'is_personalizable': 'true', 'personalization_is_required': 'true', 'personalization_char_count_max': 60,
-            'personalization_instructions': pers, 'should_auto_renew': 'true'}
+            'taxonomy_id': tax[0], 'shipping_profile_id': ship, 'tags': ','.join(tags), 'materials': 'Keramik,Steingut', 'is_supply': 'false',
+            'type': 'physical', 'should_auto_renew': 'true'}  # Listen als Komma-Text: wiederholte Felder speichert Etsy nur einmal
     if ready: data['readiness_state_id'] = ready
-    if partners: data['production_partner_ids'] = partners
+    if partners: data['production_partner_ids'] = ','.join(map(str, partners))
     else: print('  ⚠ Kein Produktionspartner „Print-Labs“ im Shop gefunden – bitte im Shop-Manager anlegen und im Entwurf auswählen.')
     s, l = etsy('POST', f'/shops/{sid}/listings', data)
     if s >= 300: sys.exit('Entwurf konnte nicht angelegt werden.')
     lid = l['listing_id']; print('✓ Entwurf angelegt: listing_id', lid)
+    # Personalisierung läuft seit 2025 über eigene Fragen (die alten is_personalizable-Felder ignoriert Etsy)
+    q = [{'question_text': 'Dein Wunschtext', 'instructions': pers, 'question_type': 'text_input', 'required': True, 'max_allowed_characters': 60}]
+    s, r = etsy('POST', f'/shops/{sid}/listings/{lid}/personalization', {'personalization_questions': q}, form=False)
+    print('  Personalisierung:', 'ok' if s < 300 else 'Fehler')
     for rank, (fn, alt) in enumerate(alt_texts(), 1):
         f = os.path.join(ROOT, 'etsy-upload', fn); b = '----g4y' + uuid.uuid4().hex
         parts = [f'--{b}\r\nContent-Disposition: form-data; name="rank"\r\n\r\n{rank}\r\n', f'--{b}\r\nContent-Disposition: form-data; name="alt_text"\r\n\r\n{alt[:500]}\r\n']
@@ -142,7 +147,7 @@ def cmd_create():
         print(f'  Bild {rank}:', 'ok' if s < 300 else 'Fehler'); time.sleep(0.3)
     products = [{'sku': f'G4Y-XMAS-MUG-{i+1}', 'property_values': [{'property_id': 513, 'property_name': 'Design', 'value_ids': [], 'values': [d]}],
                  'offerings': [dict({'price': PRICE, 'quantity': 999, 'is_enabled': True}, **({'readiness_state_id': ready} if ready else {}))]} for i, d in enumerate(DESIGNS)]
-    s, r = etsy('PUT', f'/listings/{lid}/inventory', {'products': products, 'price_on_property': [], 'quantity_on_property': [], 'sku_on_property': []}, form=False)
+    s, r = etsy('PUT', f'/listings/{lid}/inventory', {'products': products, 'price_on_property': [], 'quantity_on_property': [], 'sku_on_property': [513]}, form=False)
     print('  Varianten Design:', 'ok' if s < 300 else 'Fehler')
     print(f'Fertig. Entwurf prüfen: https://www.etsy.com/your/shops/me/listing-editor/edit/{lid}')
 
